@@ -1,0 +1,1785 @@
+{
+  "sha256": "b362c681cb1ca90cb3b193de3aee09f96507291dada309577c1eb1a094ffb737",
+  "bytes": 1076204,
+  "sourceSha256": {
+    "kenney-impact/Audio/impactSoft_heavy_000.ogg": "49e7ca88743fca974bb8676ea138b751cfd8f9033b5e7af8736c2a215d6edbc1",
+    "kenney-impact/Audio/impactPunch_heavy_000.ogg": "b33a8f14068aec24ec69ba85e5e87fdc41228975f6a1a3e44a6e7d6fc3d9f8d8",
+    "kenney-impact/Audio/impactWood_heavy_000.ogg": "15ff82332f342c30e469215539e1cc57e11b221aa2cf7e11e811d313a9927f3d",
+    "kenney-impact/Audio/impactGeneric_light_000.ogg": "f0e982611e97512fee5f777986b67e8b435434b601f94992ec044f7e89fb5acb",
+    "kenney-impact/Audio/impactSoft_heavy_001.ogg": "4d0096364ba9e46119d2ff6df493fdc101bd2e1efae061da5e5f77a53b3fdcb6",
+    "kenney-impact/Audio/impactPunch_heavy_001.ogg": "f92f5cb6ba4ff2766497292ffd90865654317eeca976f5652e0708dbdcdc0dd9",
+    "kenney-impact/Audio/impactWood_heavy_001.ogg": "f1b07a53ac10c615fff9ba470511fdeb722b5902e1a8520759fc20ad6f546015",
+    "kenney-impact/Audio/impactGeneric_light_001.ogg": "c3cd1c073d186ae8fa35788ba94de581f1826e7427a7bb26490b2695fac18efa",
+    "kenney-impact/Audio/impactSoft_heavy_002.ogg": "d130ae541951243d3f6ed963d0057450a445ffe117fbf9a084d34eb1635cb563",
+    "kenney-impact/Audio/impactPunch_heavy_002.ogg": "7993dd4c156b9979ad69f17be5ebe31850b16039a3857f8477141be54dfee1b3",
+    "kenney-impact/Audio/impactWood_heavy_002.ogg": "ce1e06f2a05f2634c645cb72f6a1623e64bc2d92be34917430a61031fb6597d4",
+    "kenney-impact/Audio/impactGeneric_light_002.ogg": "d0bf60905b59ff630ffe01eb0edeeacd2504eaa8fb6523aeef7d2458b78264d3",
+    "kenney-impact/Audio/impactSoft_medium_000.ogg": "7d3ba0bb5e60a11b5d3e558c141303dcf494256675fbf753c0d252d2cf0481e3",
+    "kenney-impact/Audio/impactSoft_medium_001.ogg": "7642a4fd43e547afe4f7adfadb3dabb681c0ff512f52c1674bae30a726841faf",
+    "firearms/Prepared SFX Library/1911/A_42P.wav": "8e84438e771c157155a6a1ff47a6a7a7d81b6f39b185d41e426c57337a82254a",
+    "firearms/Prepared SFX Library/1911/A_34P.wav": "df95fc52049f3d1e4cf0a8c018fc0f0b4abded12de1d615a279422206c415935",
+    "fireworks/fw_04.ogg": "48c5f564ebba962c3f54cd6bc6d4d958c47e9a795aabe8a91643afaa9fdf4c11",
+    "cannon-fire.ogg": "2b21ffa41e5c3be4eecdfbd3490544f5aa8b6d1581787265863e13de1a8e599d",
+    "kenney-impact/Audio/impactMetal_light_000.ogg": "33b5e6e37c6e9d54e07bf5a89b12c76e879f40c1ea83cdd82714df1d6f9fec6d",
+    "swishes/swishes/swish-7.wav": "e6de737a34de16afed094d6170d7679149022f149e0a8356d2f029b0e8f4a4d7",
+    "swishes/swishes/swish-8.wav": "113a3709ad889ad2fcf38eaceaf4eb9d67ffe1e96713fed93a6f0aed08769980",
+    "swishes/swishes/swish-9.wav": "123883f006ce55feecbff11eea5f87c4493df4399989983037144570a23723c1",
+    "swishes/swishes/swish-5.wav": "4db41f2d2f97caf94627be05ff2870217fecc86534cf30f2aab413b847a0d50a",
+    "swishes/swishes/swish-6.wav": "edcaacf008da7ae692566f4fe0d6023ea68d0a014149889e95209be7ee0b746d",
+    "kenney-impact/Audio/impactMetal_light_001.ogg": "fba69c467ddd85da7b1d82e259f936b876d9ba6a3d6f1b24bdd10468e46bfe08",
+    "fireworks/cannon_02.ogg": "716392af61b29dabe637c2616091207f390d25357aae3d4c625df5dfea7e961d",
+    "fireworks/cannon_01.ogg": "e87ca0ee6b53da1f21cd9086cb75f456495871618fdfed63388bd2208a872596",
+    "@/lib/game/suction-synthesis.ts": "48352229e8c2a16e4d70fe52ffa79c95c81fc959afa5a8211afcbf4a056b5f50",
+    "@/tools/audio/render-suction.ts": "3fe1a7d65b4fe557824f41527315a5412b52c9e56a29ccc56f786c992dfb7197",
+    "@/public/audio/bubble-pops.wav": "542fcbac79a7fa888e5e3d5d3b2cf3590aae3952870b68a4f51caa0d515461f4"
+  },
+  "recipes": [
+    {
+      "kind": "mallet-hit",
+      "duration": 0.25,
+      "fadeIn": 0.001,
+      "fadeOut": 0.04,
+      "decayFrom": 0.12,
+      "loop": false,
+      "rmsCeiling": null,
+      "layers": [
+        {
+          "source": "kenney-impact/Audio/impactSoft_heavy_000.ogg",
+          "start": 0,
+          "duration": 0.25,
+          "pitch": 1,
+          "lowpass": 4200,
+          "highpass": 70,
+          "level": 1,
+          "tempo": 1,
+          "ramp": null,
+          "eq": [],
+          "compression": false,
+          "offset": 0
+        },
+        {
+          "source": "kenney-impact/Audio/impactPunch_heavy_000.ogg",
+          "start": 0,
+          "duration": 0.075,
+          "pitch": 0.84,
+          "lowpass": 5000,
+          "highpass": 70,
+          "level": 0.28,
+          "tempo": 1,
+          "ramp": null,
+          "eq": [],
+          "compression": false,
+          "offset": 0
+        }
+      ]
+    },
+    {
+      "kind": "bat-hit",
+      "duration": 0.24,
+      "fadeIn": 0.001,
+      "fadeOut": 0.055,
+      "decayFrom": null,
+      "loop": false,
+      "rmsCeiling": null,
+      "layers": [
+        {
+          "source": "kenney-impact/Audio/impactWood_heavy_000.ogg",
+          "start": 0,
+          "duration": 0.25,
+          "pitch": 0.98,
+          "lowpass": 7600,
+          "highpass": 70,
+          "level": 1,
+          "tempo": 1,
+          "ramp": null,
+          "eq": [],
+          "compression": false,
+          "offset": 0
+        }
+      ]
+    },
+    {
+      "kind": "ball-hit",
+      "duration": 0.34,
+      "fadeIn": 0.001,
+      "fadeOut": 0.04,
+      "decayFrom": 0.15,
+      "loop": false,
+      "rmsCeiling": null,
+      "layers": [
+        {
+          "source": "kenney-impact/Audio/impactSoft_heavy_000.ogg",
+          "start": 0,
+          "duration": 0.3,
+          "pitch": 0.79,
+          "lowpass": 1800,
+          "highpass": 70,
+          "level": 1,
+          "tempo": 1,
+          "ramp": null,
+          "eq": [],
+          "compression": false,
+          "offset": 0
+        },
+        {
+          "source": "kenney-impact/Audio/impactWood_heavy_000.ogg",
+          "start": 0,
+          "duration": 0.05,
+          "pitch": 0.8,
+          "lowpass": 2200,
+          "highpass": 70,
+          "level": 0.28,
+          "tempo": 1,
+          "ramp": null,
+          "eq": [],
+          "compression": false,
+          "offset": 0
+        }
+      ]
+    },
+    {
+      "kind": "pellet-hit",
+      "duration": 0.085,
+      "fadeIn": 0.001,
+      "fadeOut": 0.04,
+      "decayFrom": null,
+      "loop": false,
+      "rmsCeiling": null,
+      "layers": [
+        {
+          "source": "kenney-impact/Audio/impactGeneric_light_000.ogg",
+          "start": 0,
+          "duration": 0.075,
+          "pitch": 1.1,
+          "lowpass": 10000,
+          "highpass": 800,
+          "level": 1,
+          "tempo": 1,
+          "ramp": null,
+          "eq": [],
+          "compression": false,
+          "offset": 0
+        }
+      ]
+    },
+    {
+      "kind": "mallet-hit",
+      "duration": 0.25,
+      "fadeIn": 0.001,
+      "fadeOut": 0.04,
+      "decayFrom": 0.12,
+      "loop": false,
+      "rmsCeiling": null,
+      "layers": [
+        {
+          "source": "kenney-impact/Audio/impactSoft_heavy_001.ogg",
+          "start": 0,
+          "duration": 0.25,
+          "pitch": 1,
+          "lowpass": 4200,
+          "highpass": 70,
+          "level": 1,
+          "tempo": 1,
+          "ramp": null,
+          "eq": [],
+          "compression": false,
+          "offset": 0
+        },
+        {
+          "source": "kenney-impact/Audio/impactPunch_heavy_001.ogg",
+          "start": 0,
+          "duration": 0.075,
+          "pitch": 0.84,
+          "lowpass": 5000,
+          "highpass": 70,
+          "level": 0.28,
+          "tempo": 1,
+          "ramp": null,
+          "eq": [],
+          "compression": false,
+          "offset": 0
+        }
+      ]
+    },
+    {
+      "kind": "bat-hit",
+      "duration": 0.24,
+      "fadeIn": 0.001,
+      "fadeOut": 0.055,
+      "decayFrom": null,
+      "loop": false,
+      "rmsCeiling": null,
+      "layers": [
+        {
+          "source": "kenney-impact/Audio/impactWood_heavy_001.ogg",
+          "start": 0,
+          "duration": 0.25,
+          "pitch": 0.98,
+          "lowpass": 7600,
+          "highpass": 70,
+          "level": 1,
+          "tempo": 1,
+          "ramp": null,
+          "eq": [],
+          "compression": false,
+          "offset": 0
+        }
+      ]
+    },
+    {
+      "kind": "ball-hit",
+      "duration": 0.34,
+      "fadeIn": 0.001,
+      "fadeOut": 0.04,
+      "decayFrom": 0.15,
+      "loop": false,
+      "rmsCeiling": null,
+      "layers": [
+        {
+          "source": "kenney-impact/Audio/impactSoft_heavy_001.ogg",
+          "start": 0,
+          "duration": 0.3,
+          "pitch": 0.79,
+          "lowpass": 1800,
+          "highpass": 70,
+          "level": 1,
+          "tempo": 1,
+          "ramp": null,
+          "eq": [],
+          "compression": false,
+          "offset": 0
+        },
+        {
+          "source": "kenney-impact/Audio/impactWood_heavy_001.ogg",
+          "start": 0,
+          "duration": 0.05,
+          "pitch": 0.8,
+          "lowpass": 2200,
+          "highpass": 70,
+          "level": 0.28,
+          "tempo": 1,
+          "ramp": null,
+          "eq": [],
+          "compression": false,
+          "offset": 0
+        }
+      ]
+    },
+    {
+      "kind": "pellet-hit",
+      "duration": 0.085,
+      "fadeIn": 0.001,
+      "fadeOut": 0.04,
+      "decayFrom": null,
+      "loop": false,
+      "rmsCeiling": null,
+      "layers": [
+        {
+          "source": "kenney-impact/Audio/impactGeneric_light_001.ogg",
+          "start": 0,
+          "duration": 0.075,
+          "pitch": 1.1,
+          "lowpass": 10000,
+          "highpass": 800,
+          "level": 1,
+          "tempo": 1,
+          "ramp": null,
+          "eq": [],
+          "compression": false,
+          "offset": 0
+        }
+      ]
+    },
+    {
+      "kind": "mallet-hit",
+      "duration": 0.25,
+      "fadeIn": 0.001,
+      "fadeOut": 0.04,
+      "decayFrom": 0.12,
+      "loop": false,
+      "rmsCeiling": null,
+      "layers": [
+        {
+          "source": "kenney-impact/Audio/impactSoft_heavy_002.ogg",
+          "start": 0,
+          "duration": 0.25,
+          "pitch": 1,
+          "lowpass": 4200,
+          "highpass": 70,
+          "level": 1,
+          "tempo": 1,
+          "ramp": null,
+          "eq": [],
+          "compression": false,
+          "offset": 0
+        },
+        {
+          "source": "kenney-impact/Audio/impactPunch_heavy_002.ogg",
+          "start": 0,
+          "duration": 0.075,
+          "pitch": 0.84,
+          "lowpass": 5000,
+          "highpass": 70,
+          "level": 0.28,
+          "tempo": 1,
+          "ramp": null,
+          "eq": [],
+          "compression": false,
+          "offset": 0
+        }
+      ]
+    },
+    {
+      "kind": "bat-hit",
+      "duration": 0.24,
+      "fadeIn": 0.001,
+      "fadeOut": 0.055,
+      "decayFrom": null,
+      "loop": false,
+      "rmsCeiling": null,
+      "layers": [
+        {
+          "source": "kenney-impact/Audio/impactWood_heavy_002.ogg",
+          "start": 0,
+          "duration": 0.25,
+          "pitch": 0.98,
+          "lowpass": 7600,
+          "highpass": 70,
+          "level": 1,
+          "tempo": 1,
+          "ramp": null,
+          "eq": [],
+          "compression": false,
+          "offset": 0
+        }
+      ]
+    },
+    {
+      "kind": "ball-hit",
+      "duration": 0.34,
+      "fadeIn": 0.001,
+      "fadeOut": 0.04,
+      "decayFrom": 0.15,
+      "loop": false,
+      "rmsCeiling": null,
+      "layers": [
+        {
+          "source": "kenney-impact/Audio/impactSoft_heavy_002.ogg",
+          "start": 0,
+          "duration": 0.3,
+          "pitch": 0.79,
+          "lowpass": 1800,
+          "highpass": 70,
+          "level": 1,
+          "tempo": 1,
+          "ramp": null,
+          "eq": [],
+          "compression": false,
+          "offset": 0
+        },
+        {
+          "source": "kenney-impact/Audio/impactWood_heavy_002.ogg",
+          "start": 0,
+          "duration": 0.05,
+          "pitch": 0.8,
+          "lowpass": 2200,
+          "highpass": 70,
+          "level": 0.28,
+          "tempo": 1,
+          "ramp": null,
+          "eq": [],
+          "compression": false,
+          "offset": 0
+        }
+      ]
+    },
+    {
+      "kind": "pellet-hit",
+      "duration": 0.085,
+      "fadeIn": 0.001,
+      "fadeOut": 0.04,
+      "decayFrom": null,
+      "loop": false,
+      "rmsCeiling": null,
+      "layers": [
+        {
+          "source": "kenney-impact/Audio/impactGeneric_light_002.ogg",
+          "start": 0,
+          "duration": 0.075,
+          "pitch": 1.1,
+          "lowpass": 10000,
+          "highpass": 800,
+          "level": 1,
+          "tempo": 1,
+          "ramp": null,
+          "eq": [],
+          "compression": false,
+          "offset": 0
+        }
+      ]
+    },
+    {
+      "kind": "parcel-hit",
+      "duration": 0.24,
+      "fadeIn": 0.001,
+      "fadeOut": 0.04,
+      "decayFrom": 0.1,
+      "loop": false,
+      "rmsCeiling": null,
+      "layers": [
+        {
+          "source": "kenney-impact/Audio/impactSoft_medium_000.ogg",
+          "start": 0,
+          "duration": 0.24,
+          "pitch": 1,
+          "lowpass": 4800,
+          "highpass": 70,
+          "level": 1,
+          "tempo": 1,
+          "ramp": null,
+          "eq": [],
+          "compression": false,
+          "offset": 0
+        }
+      ]
+    },
+    {
+      "kind": "parcel-hit",
+      "duration": 0.24,
+      "fadeIn": 0.001,
+      "fadeOut": 0.04,
+      "decayFrom": 0.1,
+      "loop": false,
+      "rmsCeiling": null,
+      "layers": [
+        {
+          "source": "kenney-impact/Audio/impactSoft_medium_001.ogg",
+          "start": 0,
+          "duration": 0.24,
+          "pitch": 1,
+          "lowpass": 4800,
+          "highpass": 70,
+          "level": 1,
+          "tempo": 1,
+          "ramp": null,
+          "eq": [],
+          "compression": false,
+          "offset": 0
+        }
+      ]
+    },
+    {
+      "kind": "pistol",
+      "duration": 0.46,
+      "fadeIn": 0.0002,
+      "fadeOut": 0.12,
+      "decayFrom": 0.14,
+      "loop": false,
+      "rmsCeiling": 0.105,
+      "layers": [
+        {
+          "source": "firearms/Prepared SFX Library/1911/A_42P.wav",
+          "start": 0.936,
+          "duration": 0.46,
+          "pitch": 1,
+          "lowpass": 9000,
+          "highpass": 65,
+          "level": 1,
+          "tempo": 1,
+          "ramp": null,
+          "eq": [
+            "equalizer=f=240:t=q:w=.8:g=3"
+          ],
+          "compression": true,
+          "offset": 0
+        },
+        {
+          "source": "firearms/Prepared SFX Library/1911/A_34P.wav",
+          "start": 6.65,
+          "duration": 0.25,
+          "pitch": 1,
+          "lowpass": 1300,
+          "highpass": 70,
+          "level": 0.6,
+          "tempo": 1,
+          "ramp": null,
+          "eq": [],
+          "compression": true,
+          "offset": 0.003
+        }
+      ]
+    },
+    {
+      "kind": "pistol",
+      "duration": 0.46,
+      "fadeIn": 0.0002,
+      "fadeOut": 0.12,
+      "decayFrom": 0.14,
+      "loop": false,
+      "rmsCeiling": 0.105,
+      "layers": [
+        {
+          "source": "firearms/Prepared SFX Library/1911/A_42P.wav",
+          "start": 4.994,
+          "duration": 0.46,
+          "pitch": 1,
+          "lowpass": 9000,
+          "highpass": 65,
+          "level": 1,
+          "tempo": 1,
+          "ramp": null,
+          "eq": [
+            "equalizer=f=240:t=q:w=.8:g=3"
+          ],
+          "compression": true,
+          "offset": 0
+        },
+        {
+          "source": "firearms/Prepared SFX Library/1911/A_34P.wav",
+          "start": 1.535,
+          "duration": 0.25,
+          "pitch": 1,
+          "lowpass": 1300,
+          "highpass": 70,
+          "level": 0.6,
+          "tempo": 1,
+          "ramp": null,
+          "eq": [],
+          "compression": true,
+          "offset": 0.003
+        }
+      ]
+    },
+    {
+      "kind": "pistol",
+      "duration": 0.46,
+      "fadeIn": 0.0002,
+      "fadeOut": 0.12,
+      "decayFrom": 0.14,
+      "loop": false,
+      "rmsCeiling": 0.105,
+      "layers": [
+        {
+          "source": "firearms/Prepared SFX Library/1911/A_34P.wav",
+          "start": 1.535,
+          "duration": 0.46,
+          "pitch": 1,
+          "lowpass": 9000,
+          "highpass": 65,
+          "level": 1,
+          "tempo": 1,
+          "ramp": null,
+          "eq": [
+            "equalizer=f=240:t=q:w=.8:g=3"
+          ],
+          "compression": true,
+          "offset": 0
+        },
+        {
+          "source": "firearms/Prepared SFX Library/1911/A_34P.wav",
+          "start": 6.65,
+          "duration": 0.25,
+          "pitch": 1,
+          "lowpass": 1300,
+          "highpass": 70,
+          "level": 0.6,
+          "tempo": 1,
+          "ramp": null,
+          "eq": [],
+          "compression": true,
+          "offset": 0.003
+        }
+      ]
+    },
+    {
+      "kind": "pistol",
+      "duration": 0.46,
+      "fadeIn": 0.0002,
+      "fadeOut": 0.12,
+      "decayFrom": 0.14,
+      "loop": false,
+      "rmsCeiling": 0.105,
+      "layers": [
+        {
+          "source": "firearms/Prepared SFX Library/1911/A_34P.wav",
+          "start": 6.65,
+          "duration": 0.46,
+          "pitch": 1,
+          "lowpass": 9000,
+          "highpass": 65,
+          "level": 1,
+          "tempo": 1,
+          "ramp": null,
+          "eq": [
+            "equalizer=f=240:t=q:w=.8:g=3"
+          ],
+          "compression": true,
+          "offset": 0
+        },
+        {
+          "source": "firearms/Prepared SFX Library/1911/A_34P.wav",
+          "start": 1.535,
+          "duration": 0.25,
+          "pitch": 1,
+          "lowpass": 1300,
+          "highpass": 70,
+          "level": 0.6,
+          "tempo": 1,
+          "ramp": null,
+          "eq": [],
+          "compression": true,
+          "offset": 0.003
+        }
+      ]
+    },
+    {
+      "kind": "launcher",
+      "duration": 0.78,
+      "fadeIn": 0.0005,
+      "fadeOut": 0.18,
+      "decayFrom": 0.38,
+      "loop": false,
+      "rmsCeiling": null,
+      "layers": [
+        {
+          "source": "fireworks/fw_04.ogg",
+          "start": 0.014,
+          "duration": 0.125,
+          "pitch": 1,
+          "lowpass": 7200,
+          "highpass": 70,
+          "level": 1,
+          "tempo": 1,
+          "ramp": null,
+          "eq": [],
+          "compression": true,
+          "offset": 0
+        },
+        {
+          "source": "fireworks/fw_04.ogg",
+          "start": 0.42,
+          "duration": 0.75,
+          "pitch": 1,
+          "lowpass": 4400,
+          "highpass": 220,
+          "level": 0.48,
+          "tempo": 1,
+          "ramp": null,
+          "eq": [],
+          "compression": false,
+          "offset": 0.025
+        },
+        {
+          "source": "cannon-fire.ogg",
+          "start": 0,
+          "duration": 0.1,
+          "pitch": 1.18,
+          "lowpass": 1300,
+          "highpass": 70,
+          "level": 0.3,
+          "tempo": 1,
+          "ramp": null,
+          "eq": [],
+          "compression": false,
+          "offset": 0
+        }
+      ]
+    },
+    {
+      "kind": "cannon",
+      "duration": 0.8,
+      "fadeIn": 0.0004,
+      "fadeOut": 0.15,
+      "decayFrom": 0.15,
+      "loop": false,
+      "rmsCeiling": null,
+      "layers": [
+        {
+          "source": "cannon-fire.ogg",
+          "start": 0,
+          "duration": 0.82,
+          "pitch": 1,
+          "lowpass": 6700,
+          "highpass": 45,
+          "level": 1,
+          "tempo": 1,
+          "ramp": null,
+          "eq": [],
+          "compression": true,
+          "offset": 0
+        },
+        {
+          "source": "kenney-impact/Audio/impactMetal_light_000.ogg",
+          "start": 0,
+          "duration": 0.055,
+          "pitch": 1,
+          "lowpass": 10000,
+          "highpass": 70,
+          "level": 0.12,
+          "tempo": 1,
+          "ramp": null,
+          "eq": [],
+          "compression": false,
+          "offset": 0
+        }
+      ]
+    },
+    {
+      "kind": "launcher",
+      "duration": 0.78,
+      "fadeIn": 0.0005,
+      "fadeOut": 0.18,
+      "decayFrom": 0.38,
+      "loop": false,
+      "rmsCeiling": null,
+      "layers": [
+        {
+          "source": "fireworks/fw_04.ogg",
+          "start": 0.014,
+          "duration": 0.125,
+          "pitch": 0.96,
+          "lowpass": 7200,
+          "highpass": 70,
+          "level": 1,
+          "tempo": 1,
+          "ramp": null,
+          "eq": [],
+          "compression": true,
+          "offset": 0
+        },
+        {
+          "source": "fireworks/fw_04.ogg",
+          "start": 0.42,
+          "duration": 0.75,
+          "pitch": 0.96,
+          "lowpass": 4400,
+          "highpass": 220,
+          "level": 0.48,
+          "tempo": 1,
+          "ramp": null,
+          "eq": [],
+          "compression": false,
+          "offset": 0.025
+        },
+        {
+          "source": "cannon-fire.ogg",
+          "start": 0,
+          "duration": 0.1,
+          "pitch": 1.1327999999999998,
+          "lowpass": 1300,
+          "highpass": 70,
+          "level": 0.3,
+          "tempo": 1,
+          "ramp": null,
+          "eq": [],
+          "compression": false,
+          "offset": 0
+        }
+      ]
+    },
+    {
+      "kind": "cannon",
+      "duration": 0.8,
+      "fadeIn": 0.0004,
+      "fadeOut": 0.15,
+      "decayFrom": 0.15,
+      "loop": false,
+      "rmsCeiling": null,
+      "layers": [
+        {
+          "source": "cannon-fire.ogg",
+          "start": 0,
+          "duration": 0.82,
+          "pitch": 0.96,
+          "lowpass": 6700,
+          "highpass": 45,
+          "level": 1,
+          "tempo": 1,
+          "ramp": null,
+          "eq": [],
+          "compression": true,
+          "offset": 0
+        },
+        {
+          "source": "kenney-impact/Audio/impactMetal_light_000.ogg",
+          "start": 0,
+          "duration": 0.055,
+          "pitch": 1,
+          "lowpass": 10000,
+          "highpass": 70,
+          "level": 0.12,
+          "tempo": 1,
+          "ramp": null,
+          "eq": [],
+          "compression": false,
+          "offset": 0
+        }
+      ]
+    },
+    {
+      "kind": "swish",
+      "duration": 0.19,
+      "fadeIn": 0.008,
+      "fadeOut": 0.024,
+      "decayFrom": null,
+      "loop": false,
+      "rmsCeiling": null,
+      "layers": [
+        {
+          "source": "swishes/swishes/swish-7.wav",
+          "start": 0.008,
+          "duration": 0.18,
+          "pitch": 1.05,
+          "lowpass": 10000,
+          "highpass": 70,
+          "level": 1,
+          "tempo": 1,
+          "ramp": null,
+          "eq": [],
+          "compression": false,
+          "offset": 0
+        }
+      ]
+    },
+    {
+      "kind": "heavy-swish",
+      "duration": 0.25,
+      "fadeIn": 0.014,
+      "fadeOut": 0.045,
+      "decayFrom": null,
+      "loop": false,
+      "rmsCeiling": null,
+      "layers": [
+        {
+          "source": "swishes/swishes/swish-7.wav",
+          "start": 0,
+          "duration": 0.195,
+          "pitch": 0.79,
+          "lowpass": 5600,
+          "highpass": 70,
+          "level": 1,
+          "tempo": 1,
+          "ramp": null,
+          "eq": [],
+          "compression": false,
+          "offset": 0
+        }
+      ]
+    },
+    {
+      "kind": "swish",
+      "duration": 0.19,
+      "fadeIn": 0.008,
+      "fadeOut": 0.024,
+      "decayFrom": null,
+      "loop": false,
+      "rmsCeiling": null,
+      "layers": [
+        {
+          "source": "swishes/swishes/swish-8.wav",
+          "start": 0.008,
+          "duration": 0.18,
+          "pitch": 1.05,
+          "lowpass": 10000,
+          "highpass": 70,
+          "level": 1,
+          "tempo": 1,
+          "ramp": null,
+          "eq": [],
+          "compression": false,
+          "offset": 0
+        }
+      ]
+    },
+    {
+      "kind": "heavy-swish",
+      "duration": 0.25,
+      "fadeIn": 0.014,
+      "fadeOut": 0.045,
+      "decayFrom": null,
+      "loop": false,
+      "rmsCeiling": null,
+      "layers": [
+        {
+          "source": "swishes/swishes/swish-8.wav",
+          "start": 0,
+          "duration": 0.195,
+          "pitch": 0.79,
+          "lowpass": 5600,
+          "highpass": 70,
+          "level": 1,
+          "tempo": 1,
+          "ramp": null,
+          "eq": [],
+          "compression": false,
+          "offset": 0
+        }
+      ]
+    },
+    {
+      "kind": "swish",
+      "duration": 0.19,
+      "fadeIn": 0.008,
+      "fadeOut": 0.024,
+      "decayFrom": null,
+      "loop": false,
+      "rmsCeiling": null,
+      "layers": [
+        {
+          "source": "swishes/swishes/swish-9.wav",
+          "start": 0.008,
+          "duration": 0.18,
+          "pitch": 1.05,
+          "lowpass": 10000,
+          "highpass": 70,
+          "level": 1,
+          "tempo": 1,
+          "ramp": null,
+          "eq": [],
+          "compression": false,
+          "offset": 0
+        }
+      ]
+    },
+    {
+      "kind": "heavy-swish",
+      "duration": 0.25,
+      "fadeIn": 0.014,
+      "fadeOut": 0.045,
+      "decayFrom": null,
+      "loop": false,
+      "rmsCeiling": null,
+      "layers": [
+        {
+          "source": "swishes/swishes/swish-9.wav",
+          "start": 0,
+          "duration": 0.195,
+          "pitch": 0.79,
+          "lowpass": 5600,
+          "highpass": 70,
+          "level": 1,
+          "tempo": 1,
+          "ramp": null,
+          "eq": [],
+          "compression": false,
+          "offset": 0
+        }
+      ]
+    },
+    {
+      "kind": "throw",
+      "duration": 0.17,
+      "fadeIn": 0.01,
+      "fadeOut": 0.03,
+      "decayFrom": null,
+      "loop": false,
+      "rmsCeiling": null,
+      "layers": [
+        {
+          "source": "swishes/swishes/swish-5.wav",
+          "start": 0,
+          "duration": 0.14,
+          "pitch": 0.9,
+          "lowpass": 4500,
+          "highpass": 70,
+          "level": 1,
+          "tempo": 1,
+          "ramp": null,
+          "eq": [],
+          "compression": false,
+          "offset": 0
+        }
+      ]
+    },
+    {
+      "kind": "throw",
+      "duration": 0.17,
+      "fadeIn": 0.01,
+      "fadeOut": 0.03,
+      "decayFrom": null,
+      "loop": false,
+      "rmsCeiling": null,
+      "layers": [
+        {
+          "source": "swishes/swishes/swish-6.wav",
+          "start": 0,
+          "duration": 0.14,
+          "pitch": 0.9,
+          "lowpass": 4500,
+          "highpass": 70,
+          "level": 1,
+          "tempo": 1,
+          "ramp": null,
+          "eq": [],
+          "compression": false,
+          "offset": 0
+        }
+      ]
+    },
+    {
+      "kind": "bomb-arm",
+      "duration": 0.48,
+      "fadeIn": 0.001,
+      "fadeOut": 0.12,
+      "decayFrom": null,
+      "loop": false,
+      "rmsCeiling": null,
+      "layers": [
+        {
+          "source": "kenney-impact/Audio/impactMetal_light_000.ogg",
+          "start": 0,
+          "duration": 0.055,
+          "pitch": 1,
+          "lowpass": 10000,
+          "highpass": 750,
+          "level": 0.8,
+          "tempo": 1,
+          "ramp": null,
+          "eq": [],
+          "compression": false,
+          "offset": 0
+        },
+        {
+          "source": "fireworks/fw_04.ogg",
+          "start": 1.35,
+          "duration": 0.4,
+          "pitch": 1,
+          "lowpass": 4500,
+          "highpass": 600,
+          "level": 0.3,
+          "tempo": 1,
+          "ramp": null,
+          "eq": [],
+          "compression": false,
+          "offset": 0.06
+        },
+        {
+          "source": "kenney-impact/Audio/impactGeneric_light_000.ogg",
+          "start": 0,
+          "duration": 0.06,
+          "pitch": 0.9,
+          "lowpass": 10000,
+          "highpass": 70,
+          "level": 0.45,
+          "tempo": 1,
+          "ramp": null,
+          "eq": [],
+          "compression": false,
+          "offset": 0.09
+        }
+      ]
+    },
+    {
+      "kind": "bomb-arm",
+      "duration": 0.48,
+      "fadeIn": 0.001,
+      "fadeOut": 0.12,
+      "decayFrom": null,
+      "loop": false,
+      "rmsCeiling": null,
+      "layers": [
+        {
+          "source": "kenney-impact/Audio/impactMetal_light_001.ogg",
+          "start": 0,
+          "duration": 0.055,
+          "pitch": 1,
+          "lowpass": 10000,
+          "highpass": 750,
+          "level": 0.8,
+          "tempo": 1,
+          "ramp": null,
+          "eq": [],
+          "compression": false,
+          "offset": 0
+        },
+        {
+          "source": "fireworks/fw_04.ogg",
+          "start": 1.35,
+          "duration": 0.4,
+          "pitch": 1,
+          "lowpass": 4500,
+          "highpass": 600,
+          "level": 0.3,
+          "tempo": 1,
+          "ramp": null,
+          "eq": [],
+          "compression": false,
+          "offset": 0.06
+        },
+        {
+          "source": "kenney-impact/Audio/impactGeneric_light_001.ogg",
+          "start": 0,
+          "duration": 0.06,
+          "pitch": 0.9,
+          "lowpass": 10000,
+          "highpass": 70,
+          "level": 0.45,
+          "tempo": 1,
+          "ramp": null,
+          "eq": [],
+          "compression": false,
+          "offset": 0.09
+        }
+      ]
+    },
+    {
+      "kind": "bomb-blast",
+      "duration": 1.05,
+      "fadeIn": 0.0004,
+      "fadeOut": 0.2,
+      "decayFrom": 0.53,
+      "loop": false,
+      "rmsCeiling": null,
+      "layers": [
+        {
+          "source": "fireworks/cannon_02.ogg",
+          "start": 0,
+          "duration": 1,
+          "pitch": 0.91,
+          "lowpass": 6300,
+          "highpass": 45,
+          "level": 1,
+          "tempo": 1,
+          "ramp": null,
+          "eq": [],
+          "compression": true,
+          "offset": 0
+        },
+        {
+          "source": "cannon-fire.ogg",
+          "start": 0,
+          "duration": 0.35,
+          "pitch": 0.82,
+          "lowpass": 550,
+          "highpass": 40,
+          "level": 0.22,
+          "tempo": 1,
+          "ramp": null,
+          "eq": [],
+          "compression": false,
+          "offset": 0
+        }
+      ]
+    },
+    {
+      "kind": "bomb-blast",
+      "duration": 1.05,
+      "fadeIn": 0.0004,
+      "fadeOut": 0.2,
+      "decayFrom": 0.53,
+      "loop": false,
+      "rmsCeiling": null,
+      "layers": [
+        {
+          "source": "fireworks/cannon_02.ogg",
+          "start": 0,
+          "duration": 1,
+          "pitch": 0.96,
+          "lowpass": 6300,
+          "highpass": 45,
+          "level": 1,
+          "tempo": 1,
+          "ramp": null,
+          "eq": [],
+          "compression": true,
+          "offset": 0
+        },
+        {
+          "source": "cannon-fire.ogg",
+          "start": 0,
+          "duration": 0.35,
+          "pitch": 0.82,
+          "lowpass": 550,
+          "highpass": 40,
+          "level": 0.22,
+          "tempo": 1,
+          "ramp": null,
+          "eq": [],
+          "compression": false,
+          "offset": 0
+        }
+      ]
+    },
+    {
+      "kind": "rocket-blast",
+      "duration": 0.82,
+      "fadeIn": 0.0004,
+      "fadeOut": 0.16,
+      "decayFrom": 0.4,
+      "loop": false,
+      "rmsCeiling": null,
+      "layers": [
+        {
+          "source": "fireworks/cannon_01.ogg",
+          "start": 0.077,
+          "duration": 0.82,
+          "pitch": 1.03,
+          "lowpass": 7500,
+          "highpass": 55,
+          "level": 1,
+          "tempo": 1,
+          "ramp": null,
+          "eq": [],
+          "compression": true,
+          "offset": 0
+        }
+      ]
+    },
+    {
+      "kind": "rocket-blast",
+      "duration": 0.82,
+      "fadeIn": 0.0004,
+      "fadeOut": 0.16,
+      "decayFrom": 0.4,
+      "loop": false,
+      "rmsCeiling": null,
+      "layers": [
+        {
+          "source": "fireworks/cannon_01.ogg",
+          "start": 0.077,
+          "duration": 0.82,
+          "pitch": 0.98,
+          "lowpass": 7500,
+          "highpass": 55,
+          "level": 1,
+          "tempo": 1,
+          "ramp": null,
+          "eq": [],
+          "compression": true,
+          "offset": 0
+        }
+      ]
+    },
+    {
+      "kind": "vacuum-start",
+      "duration": 0.32,
+      "layers": [
+        {
+          "source": "@/lib/game/suction-synthesis.ts",
+          "renderer": "@/tools/audio/render-suction.ts",
+          "seed": 68127,
+          "kind": "vacuum-start",
+          "sampleRate": 32000,
+          "offset": 0
+        }
+      ]
+    },
+    {
+      "kind": "vacuum",
+      "duration": 1.31,
+      "layers": [
+        {
+          "source": "@/lib/game/suction-synthesis.ts",
+          "renderer": "@/tools/audio/render-suction.ts",
+          "seed": 68127,
+          "kind": "vacuum",
+          "sampleRate": 32000,
+          "offset": 0
+        }
+      ]
+    },
+    {
+      "kind": "big-pop",
+      "duration": 0.1,
+      "fadeIn": 0.00015,
+      "fadeOut": 0.018,
+      "decayFrom": null,
+      "loop": false,
+      "rmsCeiling": null,
+      "layers": [
+        {
+          "source": "@/public/audio/bubble-pops.wav",
+          "start": 0.0,
+          "duration": 0.06,
+          "pitch": 0.78,
+          "lowpass": 8500,
+          "highpass": 55,
+          "level": 1,
+          "tempo": 1,
+          "ramp": null,
+          "eq": [],
+          "compression": false,
+          "offset": 0
+        },
+        {
+          "source": "@/public/audio/bubble-pops.wav",
+          "start": 0.0,
+          "duration": 0.06,
+          "pitch": 0.5,
+          "lowpass": 1100,
+          "highpass": 40,
+          "level": 0.48,
+          "tempo": 1,
+          "ramp": null,
+          "eq": [],
+          "compression": false,
+          "offset": 0.002
+        }
+      ]
+    },
+    {
+      "kind": "big-pop",
+      "duration": 0.1,
+      "fadeIn": 0.00015,
+      "fadeOut": 0.018,
+      "decayFrom": null,
+      "loop": false,
+      "rmsCeiling": null,
+      "layers": [
+        {
+          "source": "@/public/audio/bubble-pops.wav",
+          "start": 0.18,
+          "duration": 0.06,
+          "pitch": 0.78,
+          "lowpass": 8500,
+          "highpass": 55,
+          "level": 1,
+          "tempo": 1,
+          "ramp": null,
+          "eq": [],
+          "compression": false,
+          "offset": 0
+        },
+        {
+          "source": "@/public/audio/bubble-pops.wav",
+          "start": 0.18,
+          "duration": 0.06,
+          "pitch": 0.5,
+          "lowpass": 1100,
+          "highpass": 40,
+          "level": 0.48,
+          "tempo": 1,
+          "ramp": null,
+          "eq": [],
+          "compression": false,
+          "offset": 0.002
+        }
+      ]
+    },
+    {
+      "kind": "big-pop",
+      "duration": 0.1,
+      "fadeIn": 0.00015,
+      "fadeOut": 0.018,
+      "decayFrom": null,
+      "loop": false,
+      "rmsCeiling": null,
+      "layers": [
+        {
+          "source": "@/public/audio/bubble-pops.wav",
+          "start": 0.42,
+          "duration": 0.06,
+          "pitch": 0.78,
+          "lowpass": 8500,
+          "highpass": 55,
+          "level": 1,
+          "tempo": 1,
+          "ramp": null,
+          "eq": [],
+          "compression": false,
+          "offset": 0
+        },
+        {
+          "source": "@/public/audio/bubble-pops.wav",
+          "start": 0.42,
+          "duration": 0.06,
+          "pitch": 0.5,
+          "lowpass": 1100,
+          "highpass": 40,
+          "level": 0.48,
+          "tempo": 1,
+          "ramp": null,
+          "eq": [],
+          "compression": false,
+          "offset": 0.002
+        }
+      ]
+    },
+    {
+      "kind": "big-pop",
+      "duration": 0.1,
+      "fadeIn": 0.00015,
+      "fadeOut": 0.018,
+      "decayFrom": null,
+      "loop": false,
+      "rmsCeiling": null,
+      "layers": [
+        {
+          "source": "@/public/audio/bubble-pops.wav",
+          "start": 0.54,
+          "duration": 0.06,
+          "pitch": 0.78,
+          "lowpass": 8500,
+          "highpass": 55,
+          "level": 1,
+          "tempo": 1,
+          "ramp": null,
+          "eq": [],
+          "compression": false,
+          "offset": 0
+        },
+        {
+          "source": "@/public/audio/bubble-pops.wav",
+          "start": 0.54,
+          "duration": 0.06,
+          "pitch": 0.5,
+          "lowpass": 1100,
+          "highpass": 40,
+          "level": 0.48,
+          "tempo": 1,
+          "ramp": null,
+          "eq": [],
+          "compression": false,
+          "offset": 0.002
+        }
+      ]
+    },
+    {
+      "kind": "big-pop",
+      "duration": 0.1,
+      "fadeIn": 0.00015,
+      "fadeOut": 0.018,
+      "decayFrom": null,
+      "loop": false,
+      "rmsCeiling": null,
+      "layers": [
+        {
+          "source": "@/public/audio/bubble-pops.wav",
+          "start": 0.72,
+          "duration": 0.06,
+          "pitch": 0.78,
+          "lowpass": 8500,
+          "highpass": 55,
+          "level": 1,
+          "tempo": 1,
+          "ramp": null,
+          "eq": [],
+          "compression": false,
+          "offset": 0
+        },
+        {
+          "source": "@/public/audio/bubble-pops.wav",
+          "start": 0.72,
+          "duration": 0.06,
+          "pitch": 0.5,
+          "lowpass": 1100,
+          "highpass": 40,
+          "level": 0.48,
+          "tempo": 1,
+          "ramp": null,
+          "eq": [],
+          "compression": false,
+          "offset": 0.002
+        }
+      ]
+    },
+    {
+      "kind": "big-pop",
+      "duration": 0.1,
+      "fadeIn": 0.00015,
+      "fadeOut": 0.018,
+      "decayFrom": null,
+      "loop": false,
+      "rmsCeiling": null,
+      "layers": [
+        {
+          "source": "@/public/audio/bubble-pops.wav",
+          "start": 0.8999999999999999,
+          "duration": 0.06,
+          "pitch": 0.78,
+          "lowpass": 8500,
+          "highpass": 55,
+          "level": 1,
+          "tempo": 1,
+          "ramp": null,
+          "eq": [],
+          "compression": false,
+          "offset": 0
+        },
+        {
+          "source": "@/public/audio/bubble-pops.wav",
+          "start": 0.8999999999999999,
+          "duration": 0.06,
+          "pitch": 0.5,
+          "lowpass": 1100,
+          "highpass": 40,
+          "level": 0.48,
+          "tempo": 1,
+          "ramp": null,
+          "eq": [],
+          "compression": false,
+          "offset": 0.002
+        }
+      ]
+    }
+  ],
+  "url": "/audio/item-sounds.wav?v=b362c681cb1c",
+  "sampleRate": 32000,
+  "frames": 538080,
+  "clips": [
+    {
+      "kind": "mallet-hit",
+      "offsetFrames": 0,
+      "lengthFrames": 8000,
+      "peakSeconds": 0.01
+    },
+    {
+      "kind": "bat-hit",
+      "offsetFrames": 8000,
+      "lengthFrames": 7680,
+      "peakSeconds": 0.005
+    },
+    {
+      "kind": "ball-hit",
+      "offsetFrames": 15680,
+      "lengthFrames": 10880,
+      "peakSeconds": 0.02
+    },
+    {
+      "kind": "pellet-hit",
+      "offsetFrames": 26560,
+      "lengthFrames": 2720,
+      "peakSeconds": 0.005
+    },
+    {
+      "kind": "mallet-hit",
+      "offsetFrames": 29280,
+      "lengthFrames": 8000,
+      "peakSeconds": 0.01
+    },
+    {
+      "kind": "bat-hit",
+      "offsetFrames": 37280,
+      "lengthFrames": 7680,
+      "peakSeconds": 0.005
+    },
+    {
+      "kind": "ball-hit",
+      "offsetFrames": 44960,
+      "lengthFrames": 10880,
+      "peakSeconds": 0.02
+    },
+    {
+      "kind": "pellet-hit",
+      "offsetFrames": 55840,
+      "lengthFrames": 2720,
+      "peakSeconds": 0.005
+    },
+    {
+      "kind": "mallet-hit",
+      "offsetFrames": 58560,
+      "lengthFrames": 8000,
+      "peakSeconds": 0.01
+    },
+    {
+      "kind": "bat-hit",
+      "offsetFrames": 66560,
+      "lengthFrames": 7680,
+      "peakSeconds": 0.01
+    },
+    {
+      "kind": "ball-hit",
+      "offsetFrames": 74240,
+      "lengthFrames": 10880,
+      "peakSeconds": 0.015
+    },
+    {
+      "kind": "pellet-hit",
+      "offsetFrames": 85120,
+      "lengthFrames": 2720,
+      "peakSeconds": 0.005
+    },
+    {
+      "kind": "parcel-hit",
+      "offsetFrames": 87840,
+      "lengthFrames": 7680,
+      "peakSeconds": 0.01
+    },
+    {
+      "kind": "parcel-hit",
+      "offsetFrames": 95520,
+      "lengthFrames": 7680,
+      "peakSeconds": 0.01
+    },
+    {
+      "kind": "pistol",
+      "offsetFrames": 103200,
+      "lengthFrames": 14720,
+      "peakSeconds": 0.01
+    },
+    {
+      "kind": "pistol",
+      "offsetFrames": 117920,
+      "lengthFrames": 14720,
+      "peakSeconds": 0.01
+    },
+    {
+      "kind": "pistol",
+      "offsetFrames": 132640,
+      "lengthFrames": 14720,
+      "peakSeconds": 0.01
+    },
+    {
+      "kind": "pistol",
+      "offsetFrames": 147360,
+      "lengthFrames": 14720,
+      "peakSeconds": 0.01
+    },
+    {
+      "kind": "launcher",
+      "offsetFrames": 162080,
+      "lengthFrames": 24960,
+      "peakSeconds": 0.035
+    },
+    {
+      "kind": "cannon",
+      "offsetFrames": 187040,
+      "lengthFrames": 25600,
+      "peakSeconds": 0.025
+    },
+    {
+      "kind": "launcher",
+      "offsetFrames": 212640,
+      "lengthFrames": 24960,
+      "peakSeconds": 0.04
+    },
+    {
+      "kind": "cannon",
+      "offsetFrames": 237600,
+      "lengthFrames": 25600,
+      "peakSeconds": 0.025
+    },
+    {
+      "kind": "swish",
+      "offsetFrames": 263200,
+      "lengthFrames": 6080,
+      "peakSeconds": 0.04
+    },
+    {
+      "kind": "heavy-swish",
+      "offsetFrames": 269280,
+      "lengthFrames": 8000,
+      "peakSeconds": 0.065
+    },
+    {
+      "kind": "swish",
+      "offsetFrames": 277280,
+      "lengthFrames": 6080,
+      "peakSeconds": 0.07
+    },
+    {
+      "kind": "heavy-swish",
+      "offsetFrames": 283360,
+      "lengthFrames": 8000,
+      "peakSeconds": 0.1
+    },
+    {
+      "kind": "swish",
+      "offsetFrames": 291360,
+      "lengthFrames": 6080,
+      "peakSeconds": 0.065
+    },
+    {
+      "kind": "heavy-swish",
+      "offsetFrames": 297440,
+      "lengthFrames": 8000,
+      "peakSeconds": 0.1
+    },
+    {
+      "kind": "throw",
+      "offsetFrames": 305440,
+      "lengthFrames": 5440,
+      "peakSeconds": 0.05
+    },
+    {
+      "kind": "throw",
+      "offsetFrames": 310880,
+      "lengthFrames": 5440,
+      "peakSeconds": 0.055
+    },
+    {
+      "kind": "bomb-arm",
+      "offsetFrames": 316320,
+      "lengthFrames": 15360,
+      "peakSeconds": 0.005
+    },
+    {
+      "kind": "bomb-arm",
+      "offsetFrames": 331680,
+      "lengthFrames": 15360,
+      "peakSeconds": 0.005
+    },
+    {
+      "kind": "bomb-blast",
+      "offsetFrames": 347040,
+      "lengthFrames": 33600,
+      "peakSeconds": 0.03
+    },
+    {
+      "kind": "bomb-blast",
+      "offsetFrames": 380640,
+      "lengthFrames": 33600,
+      "peakSeconds": 0.03
+    },
+    {
+      "kind": "rocket-blast",
+      "offsetFrames": 414240,
+      "lengthFrames": 26240,
+      "peakSeconds": 0.015
+    },
+    {
+      "kind": "rocket-blast",
+      "offsetFrames": 440480,
+      "lengthFrames": 26240,
+      "peakSeconds": 0.015
+    },
+    {
+      "kind": "vacuum-start",
+      "offsetFrames": 466720,
+      "lengthFrames": 10240,
+      "peakSeconds": 0
+    },
+    {
+      "kind": "vacuum",
+      "offsetFrames": 476960,
+      "lengthFrames": 41920,
+      "peakSeconds": 0
+    },
+    {
+      "kind": "big-pop",
+      "offsetFrames": 518880,
+      "lengthFrames": 3200,
+      "peakSeconds": 0.005
+    },
+    {
+      "kind": "big-pop",
+      "offsetFrames": 522080,
+      "lengthFrames": 3200,
+      "peakSeconds": 0.005
+    },
+    {
+      "kind": "big-pop",
+      "offsetFrames": 525280,
+      "lengthFrames": 3200,
+      "peakSeconds": 0.005
+    },
+    {
+      "kind": "big-pop",
+      "offsetFrames": 528480,
+      "lengthFrames": 3200,
+      "peakSeconds": 0.005
+    },
+    {
+      "kind": "big-pop",
+      "offsetFrames": 531680,
+      "lengthFrames": 3200,
+      "peakSeconds": 0.005
+    },
+    {
+      "kind": "big-pop",
+      "offsetFrames": 534880,
+      "lengthFrames": 3200,
+      "peakSeconds": 0.005
+    }
+  ]
+}
