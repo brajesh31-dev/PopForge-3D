@@ -8,10 +8,11 @@ import { UseToolButton } from '@/components/game/use-tool-button';
 import { ToolPicker } from '@/components/game/tool-picker';
 import { Thumbstick, TouchLook } from '@/components/game/touch-controls';
 import { touchLookDelta } from '@/lib/game/touch';
+import { DEFAULT_SETTINGS, normalizeSettings } from '@/lib/game/settings';
 import type { BubbleGame, GameSettings, GameSnapshot } from '@/lib/game/game';
 import { TOOL_INFO as TOOLS } from '@/lib/game/tool-info';
 const INITIAL:GameSnapshot={ready:false,playing:false,started:false,tool:0,pops:0,total:0,combo:0,best:0,hint:'',target:false,charge:0,held:'',fps:60,error:'',pointerLocked:false,targets:0,impact:0};
-const SETTINGS:GameSettings={volume:.65,sensitivity:1,shake:true,footsteps:true,muted:false,quality:'balanced'};
+const SETTINGS=DEFAULT_SETTINGS;
 export default function Home() {
   const mount=useRef<HTMLDivElement>(null);
   const engine=useRef<BubbleGame|null>(null);
@@ -34,8 +35,9 @@ export default function Home() {
     const deviceTouch=coarse.matches||navigator.maxTouchPoints>0;
     const updateTouch=()=>{const enabled=coarse.matches||navigator.maxTouchPoints>0;setTouch(enabled);engine.current?.setTouchEnabled(enabled);};
     coarse.addEventListener('change',updateTouch);
-    let prefs=SETTINGS;
-    try{const saved=JSON.parse(localStorage.getItem('bubble-wrap-settings')||'null');if(saved)prefs={...SETTINGS,...saved};else prefs={...SETTINGS,shake:!window.matchMedia('(prefers-reduced-motion: reduce)').matches};}catch{}
+    const reducedMotion=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    let prefs=normalizeSettings(null,reducedMotion);
+    try{prefs=normalizeSettings(JSON.parse(localStorage.getItem('bubble-wrap-settings')||'null'),reducedMotion);}catch{}
     import('@/lib/game/game').then(async({BubbleGame})=>{
       if(disposed||!mount.current)return;
       setTouch(deviceTouch);setSettings(prefs);
@@ -45,7 +47,7 @@ export default function Home() {
     return()=>{disposed=true;coarse.removeEventListener('change',updateTouch);engine.current?.dispose();engine.current=null;};
   },[]);
   const changeSettings=(partial:Partial<GameSettings>)=>{
-    const updated={...settings,...partial};setSettings(updated);engine.current?.setSettings(updated);
+    const updated=normalizeSettings({...settings,...partial});setSettings(updated);engine.current?.setSettings(updated);
     try{localStorage.setItem('bubble-wrap-settings',JSON.stringify(updated));}catch{}
   };
   const start=()=>{setPanel(null);void engine.current?.start(touch);};
