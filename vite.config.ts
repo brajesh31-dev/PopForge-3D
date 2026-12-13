@@ -1,17 +1,20 @@
-import { fileURLToPath } from 'node:url';
-import { resolve } from 'node:path';
-import { defineConfig } from 'vite';
-import react from '@vitejs/plugin-react';
 import tailwindcss from '@tailwindcss/postcss';
+import { cloudflare } from '@cloudflare/vite-plugin';
+import vinext from 'vinext';
+import { defineConfig } from 'vite';
 
-const project=fileURLToPath(new URL('.',import.meta.url));
-/** The game needs no server: this entry reuses the same React UI and game engine. */
 export default defineConfig({
-  base:'./',
-  root:resolve(project,'platform/pages'),
-  publicDir:resolve(project,'public'),
-  plugins:[react()],
-  resolve:{alias:{'@':project}},
-  css:{postcss:{plugins:[tailwindcss()]}},
-  build:{outDir:resolve(project,'dist'),emptyOutDir:true,target:'es2022',sourcemap:false},
+  css: { postcss: { plugins: [tailwindcss()] } },
+  plugins: [
+    vinext(),
+    cloudflare({
+      viteEnvironment: { name: 'rsc', childEnvironments: ['ssr'] },
+      config: {
+        name: 'popforge-3d',
+        main: 'vinext/server/fetch-handler',
+        compatibility_date: '2026-05-15',
+        compatibility_flags: ['nodejs_compat'],
+      },
+    }),
+  ],
 });

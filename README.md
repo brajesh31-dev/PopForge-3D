@@ -31,9 +31,9 @@ Open the local URL printed by Vite in a WebGL 2 browser. Select **Enter the aren
 
 ## Build and publish
 
-Run `npm run typecheck`, `npm run lint` and `npm test` to check the project. Run `npm run build` to generate the static site in `dist/` and `npm run preview` to serve it locally.
+Run `npm run typecheck`, `npm run lint` and `npm test` to check the project. Use `npm run build` and `npm start` for the Vinext app. Use `npm run build:pages` and `npm run preview:pages` for the standalone site.
 
-In the repository, open **Settings → Pages** and select **GitHub Actions** as the deployment source. Push to `main` or run [the Pages workflow](.github/workflows/pages.yml) manually. It checks the project, builds it and publishes only `dist/`. The expected project URL is [brajesh31-dev.github.io/popforge-3d/](https://brajesh31-dev.github.io/popforge-3d/).
+In the repository, open **Settings → Pages** and select **GitHub Actions** as the deployment source. Push to `main` or run [the Pages workflow](.github/workflows/pages.yml) manually. It checks the project, builds it and publishes only `outputs/pages/site/`. The expected project URL is [brajesh31-dev.github.io/PopForge-3D/](https://brajesh31-dev.github.io/PopForge-3D/).
 
 ## License and credits
 

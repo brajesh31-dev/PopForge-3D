@@ -2,7 +2,7 @@
 
 ## Interface
 
-The live Three.js room fills the viewport behind the controls. White surfaces and navy text keep counters legible over colored obstacles. Royal blue marks primary actions and selected tools. Teal highlights keyboard focus, the brand mark and contact feedback.
+The live Three.js room fills the viewport behind the controls. Mist-colored surfaces and graphite text keep counters legible over colored obstacles. Lime highlights primary actions, selected tools and contact feedback.
 
 The equipped tool opens a three-by-three picker. Opening it pauses play so selecting a tool cannot also fire it. The picker scrolls on short screens. On desktop, use T to open it or 1–9 to select directly.
 

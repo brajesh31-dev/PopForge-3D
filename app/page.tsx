@@ -12,7 +12,7 @@ import type { BubbleGame, GameSettings, GameSnapshot } from '@/lib/game/game';
 import { TOOL_INFO as TOOLS } from '@/lib/game/tool-info';
 const INITIAL:GameSnapshot={ready:false,playing:false,started:false,tool:0,pops:0,total:0,combo:0,best:0,hint:'',target:false,charge:0,held:'',fps:60,error:'',pointerLocked:false,targets:0,impact:0};
 const SETTINGS:GameSettings={volume:.65,sensitivity:1,shake:true,footsteps:true,muted:false,quality:'balanced'};
-export default function Home({title}: {title: string}) {
+export default function Home() {
   const mount=useRef<HTMLDivElement>(null);
   const engine=useRef<BubbleGame|null>(null);
   const [state,setState]=useState(INITIAL);
@@ -55,7 +55,7 @@ export default function Home({title}: {title: string}) {
   const touchLook=(x:number,y:number)=>{const delta=touchLookDelta(x,y,mount.current?.clientWidth??390);engine.current?.look(delta.x,delta.y);};
   const error=loadError||state.error;
   return <main className={`simulator ${state.started?'has-started':''} ${state.playing?'is-playing':''} ${touch?'is-touch':''} ${inventoryOpen?'inventory-open':''}`}>
-    <div className="world" ref={mount} aria-label={title + " bubble wrap arena"} />
+    <div className="world" ref={mount} aria-label="Three dimensional bubble wrap arena" />
     {!state.playing&&!state.started&&<div className="welcome-veil" />}
     <header className="topbar">
       <div className="wordmark"><span className="brand-mark" aria-hidden="true"><Circle/><Circle/><Circle/><Circle/><Circle/><Circle/><Circle/><Circle/><Circle/></span><span>PopForge<small>3D</small></span></div>
@@ -71,16 +71,16 @@ export default function Home({title}: {title: string}) {
       </div>
     </header>
     {!state.started&&<section className="welcome">
-      <span className="eyebrow">NINE TOOLS. NO TIMER.</span>
-      <h1>PopForge<br/>3D</h1>
-      <p>Pick a tool. Find a fresh patch.<br/>See how long you can keep it crackling.</p>
+      <span className="eyebrow">NO OBJECTIVES. JUST POPS.</span>
+      <h1>PopForge<br/>3D.</h1>
+      <p>A whole room of bubble wrap.<br/>Go ahead. Get carried away.</p>
       <button className="enter-button" onClick={start} disabled={!state.ready||Boolean(error)}>{error?'Arena unavailable':state.ready?'Enter the arena':'Inflating the arena…'}{state.ready&&!error&&<ArrowUpRight size={21}/>}</button>
-      <span className="welcome-note"><AudioLines size={15}/> Turn up the sound for every snap.</span>
+      <span className="welcome-note"><AudioLines size={15}/> Sound on. Stress off.</span>
       <div className="welcome-controls">{touch?'Left thumb to move · Right thumb to look':<><kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd><span>move</span><span className="control-dot">·</span><span>Right-drag to look</span></>}</div>
       {touch&&<span className="orientation-note">Plays upright or sideways.</span>}
       {error&&<p role="alert" className="error-message">{error}<button onClick={()=>window.location.reload()}>Reload arena</button></p>}
     </section>}
-    {!state.started&&<div className="intro-footer"><span className="arena-tag">{title} <span>001</span></span><span>{state.ready?`${state.total.toLocaleString()} bubbles ready to pop.`:'Filling the room with bubbles…'}</span></div>}
+    {!state.started&&<div className="intro-footer"><span className="arena-tag">THE POP PLAYGROUND <span>001</span></span><span>{state.ready?`${state.total.toLocaleString()} bubbles. Entirely unnecessary.`:'Making room for a little satisfaction.'}</span></div>}
     {state.started&&!state.playing&&!inventoryOpen&&!panel&&!error&&<div className="pause-layer"><section className="pause-card"><span className="eyebrow">PAUSED</span><h2>Take a breather.</h2><p>{state.pops.toLocaleString()} bubbles popped.<br/>The rest can wait.</p><button className="enter-button" onClick={start}>Back to popping <Play size={18}/></button><button className="text-button" onClick={reset}><RotateCcw size={15}/> Fresh wrap</button><span className="pause-tip">{touch?'Drag on the right to look around.':'Press Esc any time to release your mouse.'}</span></section></div>}
     {state.started&&error&&<div className="pause-layer"><section className="pause-card"><h2>A small snag.</h2><p role="alert">{error}</p><button className="enter-button" onClick={()=>window.location.reload()}>Reload arena</button></section></div>}
     {state.playing&&<>
@@ -109,7 +109,7 @@ export default function Home({title}: {title: string}) {
         <DialogDescription>{panel==='settings'?'Tune the feel of your playground.':'Everything you need to make a little noise.'}</DialogDescription>
         {panel==='settings'?<div className="settings-list">
           <div className="setting-range"><label id="volume-label">Pop volume <span>{Math.round(settings.volume*100)}%</span></label><Slider aria-labelledby="volume-label" value={[settings.volume]} min={0} max={1} step={.01} onValueChange={v=>changeSettings({volume:Array.isArray(v)?v[0]:v})}/></div>
-          <button className="secondary-button" onClick={()=>void engine.current?.previewPop()}><Volume2 size={17}/> Preview pop sound</button>
+          <button className="secondary-button" onClick={()=>void engine.current?.previewPop()}><Volume2 size={17}/> Test the new pop</button>
           <div className="setting-range"><label id="sensitivity-label">Look sensitivity <span>{settings.sensitivity.toFixed(1)}×</span></label><Slider aria-labelledby="sensitivity-label" value={[settings.sensitivity]} min={.3} max={2.5} step={.1} onValueChange={v=>changeSettings({sensitivity:Array.isArray(v)?v[0]:v})}/></div>
           <div className="setting-row"><label htmlFor="shake">Camera shake<small>A little weight behind each impact</small></label><Switch id="shake" checked={settings.shake} onCheckedChange={v=>changeSettings({shake:v})}/></div>
           <div className="setting-row"><label htmlFor="steps">Pop as you walk<small>Every step deserves a tiny crackle</small></label><Switch id="steps" checked={settings.footsteps} onCheckedChange={v=>changeSettings({footsteps:v})}/></div>

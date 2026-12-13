@@ -37,3 +37,8 @@ yarn-error.log*
 # Blender keeps local recovery copies; the editable master is versioned.
 /art/*.blend1
 /art/*.blend2
+
+/.next/
+/.vinext/
+/.wrangler/
+next-env.d.ts

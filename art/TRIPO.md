@@ -42,7 +42,7 @@ After replacing an export, update its manifest entry and rebuild the current lib
 npm test
 npm run typecheck
 npm run lint
-npm run build
+npm run build:pages
 ```
 
 All 35 existing tests, typecheck, lint, and the standalone production build passed with these seven replacements. Tests include finite geometry, UVs, embedded textures, triangle budgets, real bowling-ball wells, timed melee contact, projectile behavior, and projected phone/desktop tool bounds. The browser review covers the picker portraits, tool activation, and portrait/landscape framing. A physical phone was not used for this pass.

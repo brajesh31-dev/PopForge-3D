@@ -50,7 +50,7 @@ Prepared candidates stay in ignored `outputs/meshy/prepared/` until reviewed. Co
 npm test
 npm run typecheck
 npm run lint
-npm run build
+npm run build:pages
 ```
 
 All 35 existing tests, typecheck, lint, and the standalone production build passed. Asset tests parse the shipped GLBs, raycast the real bowling-ball wells, and project the new tool vertices at rest and during recoil into phone, tablet, square, and desktop views. Browser review covers the picker portraits, tool activation, and portrait/landscape framing; sampled game-pose renders cover melee contact and recovery. Touch behavior has automated coverage; viewport emulation is not a physical-phone performance test.

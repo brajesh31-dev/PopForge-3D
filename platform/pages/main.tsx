@@ -1,5 +1,6 @@
 import { createRoot } from 'react-dom/client';
-import RootLayout from '../../app/layout';
+import Home from '../../app/page';
+import '../../app/globals.css';
 import './fonts.css';
 
-createRoot(document.getElementById('root')!).render(<RootLayout/>);
+createRoot(document.getElementById('root')!).render(<Home/>);
