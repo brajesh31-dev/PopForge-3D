@@ -1,39 +1,15 @@
 import type { Metadata, Viewport } from 'next';
-import { Geist, Geist_Mono } from 'next/font/google';
 import './globals.css';
-
-const geistSans = Geist({
-  variable: '--font-geist-sans',
-  subsets: ['latin'],
-});
-
-const geistMono = Geist_Mono({
-  variable: '--font-geist-mono',
-  subsets: ['latin'],
-});
+import '../platform/pages/fonts.css';
 
 export const metadata: Metadata = {
   title: 'PopForge 3D',
   description: 'A first person bubble wrap playground. Pop, throw, smash, and make a wonderfully unnecessary amount of noise.',
   authors: [{ name: 'Brajesh Kumar', url: 'https://github.com/brajesh31-dev' }],
 };
-
 export const viewport: Viewport = {
   width: 'device-width', initialScale: 1, viewportFit: 'cover', themeColor: '#e7edf0',
 };
-
-export default function RootLayout({
-  children,
-}: Readonly<{
-  children: React.ReactNode;
-}>) {
-  return (
-    <html lang="en">
-      <body
-        className={`${geistSans.variable} ${geistMono.variable} antialiased`}
-      >
-        {children}
-      </body>
-    </html>
-  );
+export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
+  return <html lang="en"><body className="antialiased">{children}</body></html>;
 }

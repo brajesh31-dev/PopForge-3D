@@ -47,6 +47,9 @@ jobs:
           tag="v$version"
           mkdir -p outputs/release
           git archive --format=zip --prefix="PopForge-3D-$tag/" -o "outputs/release/PopForge-3D-$tag-source.zip" HEAD
+          cp LICENSE NOTICE.md outputs/pages/site/
+          mkdir -p outputs/pages/site/art
+          cp art/README.md art/MESHY.md art/TRIPO.md outputs/pages/site/art/
           (cd outputs/pages/site && zip -qr "../../release/PopForge-3D-$tag-web.zip" .)
           (cd outputs/release && sha256sum -- *.zip > SHA256SUMS && sha256sum -c SHA256SUMS)
           gh release create "$tag" --target "$GITHUB_SHA" --title "PopForge 3D $tag" --generate-notes outputs/release/*

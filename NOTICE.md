@@ -1,0 +1,3 @@
+# Distribution notices
+
+PopForge 3D code is supplied under the MIT terms in [LICENSE](LICENSE). The font files retain the [Geist font license](public/font-license.txt). Edited CC0 sound recordings and their sources are described in [audio credits](public/audio/CREDITS.md). Model production methods, original meshes and generated asset workflows are recorded in [art/README.md](art/README.md), [MESHY.md](art/MESHY.md) and [TRIPO.md](art/TRIPO.md). These notices do not relicense third-party materials or establish rights beyond the documented terms. Retain required notices in source and web distributions.
