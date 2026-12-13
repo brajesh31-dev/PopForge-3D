@@ -1,0 +1,52 @@
+name: Publish verified GitHub release
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: popforge-release
+  cancel-in-progress: false
+jobs:
+  publish:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    permissions:
+      contents: write
+      actions: read
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - name: Require successful exact-commit workflows
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          for workflow in ci.yml pages.yml codeql.yml browser.yml; do
+            result=$(gh api "repos/$GITHUB_REPOSITORY/actions/workflows/$workflow/runs?head_sha=$GITHUB_SHA&event=push&per_page=20" --jq '[.workflow_runs[] | select(.status == "completed" and .conclusion == "success")] | length')
+            [[ "$result" -gt 0 ]] || { echo "Missing successful $workflow for $GITHUB_SHA"; exit 1; }
+          done
+      - run: npm ci
+      - run: npm run typecheck
+      - run: npm run lint
+      - run: npm test
+      - run: npm audit --audit-level=high
+      - run: npm run build:pages
+      - name: Package and publish
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          version=$(node -p "require('./package.json').version")
+          [[ "$version" =~ ^[0-9]+\.[0-9]+\.[0-9]+$ ]]
+          tag="v$version"
+          mkdir -p outputs/release
+          git archive --format=zip --prefix="PopForge-3D-$tag/" -o "outputs/release/PopForge-3D-$tag-source.zip" HEAD
+          (cd outputs/pages/site && zip -qr "../../release/PopForge-3D-$tag-web.zip" .)
+          (cd outputs/release && sha256sum -- *.zip > SHA256SUMS && sha256sum -c SHA256SUMS)
+          gh release create "$tag" --target "$GITHUB_SHA" --title "PopForge 3D $tag" --generate-notes outputs/release/*

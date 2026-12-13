@@ -1,0 +1,42 @@
+name: Browser smoke tests
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: browser-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  chromium:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: npm ci
+      - run: npm run build:pages
+      - run: python -m pip install -r tools/browser/requirements.txt
+      - run: python -m playwright install --with-deps chromium
+      - name: Verify hosted subpath and desktop/mobile interactions
+        run: |
+          python -m http.server 4173 --bind 127.0.0.1 --directory outputs/pages > /tmp/popforge-http.log 2>&1 &
+          trap 'kill $!' EXIT
+          python tools/browser/smoke.py
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: browser-evidence
+          path: outputs/browser/
+          if-no-files-found: ignore
