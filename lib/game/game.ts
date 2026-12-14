@@ -2,7 +2,7 @@ import * as THREE from 'three';
 import { createArena, WrapSurface, type Arena } from './arena';
 import { ArenaPhysics, initPhysics, type PhysicsItem } from './physics';
 import { PopAudio } from './audio';
-import { renderToolIcons } from './tool-icons';
+import { renderToolIcon } from './tool-icons';
 import { bindToolInput } from './input';
 import { ToolLibrary, disposeTool, TOOL_INFO } from './tools';
 import { MeleeSwing, MELEE, heldToolPose, type MeleeTool } from './melee';
@@ -21,7 +21,7 @@ export class BubbleGame {
   arena: Arena;
   physics: ArenaPhysics|null=null;
   audio=new PopAudio();
-  toolIcons:string[]=[];
+  private toolIcons:string[]=[];
   snapshot={...DEFAULT};
   settings:GameSettings={volume:.65,sensitivity:1,shake:true,footsteps:true,muted:false,quality:'balanced'};
   keys=new Set<string>();
@@ -40,6 +40,7 @@ export class BubbleGame {
   private uiCallback:(s:GameSnapshot)=>void;private disposed=false;private touch=false;private touchMove={x:0,y:0};
   private movementX=0;private movementZ=0;private fpsSamples=0;private fpsElapsed=0;
   private resizeObserver:ResizeObserver;
+  private needsFrame=true;
   private abort=new AbortController();private unlockToCursor=false;
   constructor(private container:HTMLElement,onChange:(s:GameSnapshot)=>void,touch=false) {
     this.uiCallback=onChange;
@@ -58,7 +59,6 @@ export class BubbleGame {
     const key=new THREE.DirectionalLight(0xfff6e9,2.8);key.position.set(-3,4,2);this.toolScene.add(key);
     this.resizeObserver=new ResizeObserver(()=>this.resize());this.resizeObserver.observe(container);this.resize();
     this.bindEvents();
-    this.arena.renderer.setAnimationLoop(this.animate);
   }
   async init() {
     try {
@@ -71,10 +71,14 @@ export class BubbleGame {
       if(physics.status==='rejected')throw physics.reason;
       if(assets.status==='rejected')throw assets.reason;
       this.toolRig.remove(this.toolModel);this.toolModel=assets.value.create(0);this.toolRig.add(this.toolModel);
-      this.toolIcons=renderToolIcons(this.arena.renderer,this.arena.environment.texture,assets.value);
       this.physics=new ArenaPhysics(this.arena.objects,(item,p,speed)=>this.impact(item,p,speed));
       this.snapshot.ready=true;this.publish();
+      this.arena.renderer.setAnimationLoop(this.animate);
     } catch(error) {this.snapshot.error=error instanceof Error?error.message:'Physics could not start';this.publish();}
+  }
+  toolIcon(index:number) {
+    if(!this.tools||this.disposed||!this.snapshot.ready)return '';
+    return this.toolIcons[index]??=renderToolIcon(this.arena.renderer,this.arena.environment.texture,this.tools,index);
   }
   private bindEvents() {
     const signal=this.abort.signal,canvas=this.arena.renderer.domElement;
@@ -140,7 +144,7 @@ export class BubbleGame {
   }
   pause(exit=true) {
     this.audio.stop();
-    this.snapshot.playing=false;this.down=false;this.keys.clear();this.touchMove={x:0,y:0};this.clearPressure();
+    this.snapshot.playing=false;this.needsFrame=true;this.down=false;this.keys.clear();this.touchMove={x:0,y:0};this.clearPressure();
     this.snapshot.charge=0;this.melee.reset();this.toolEffects.reset();
     if(exit&&document.pointerLockElement===this.arena.renderer.domElement){this.unlockToCursor=true;document.exitPointerLock();}
     this.publish();
@@ -207,6 +211,7 @@ export class BubbleGame {
     if(this.pickup&&this.pickup.kind!=='shot'&&this.pickup.kind!=='rocket'){this.audio.vacuum(false);this.physics.grab(this.pickup);this.melee.reset();this.toolEffects.reset();this.clearPressure();this.publish();}
   }
   reset() {
+    this.needsFrame=true;
     if(!this.physics)return;
     this.audio.stop();
     for(const item of this.physics.items)if(item.kind!=='parcel')disposeTool(item.group);
@@ -432,8 +437,9 @@ export class BubbleGame {
   }
   private animate=(stamp:number)=>{
     if(this.disposed)return;
-    // A paused room needs occasional redraws, not a full-rate GPU loop behind a modal.
-    if(document.hidden||(!this.snapshot.playing&&stamp-this.lastFrame<100))return;
+    // A static room only needs a new frame on pause, resize or reset.
+    if(document.hidden||(!this.snapshot.playing&&!this.needsFrame))return;
+    this.needsFrame=false;
     const dt=Math.min((stamp-this.lastFrame)/1000||1/60,.05);this.lastFrame=stamp;this.frame++;
     this.fpsElapsed+=dt;this.fpsSamples++;if(this.fpsElapsed>.75){this.snapshot.fps=Math.round(this.fpsSamples/this.fpsElapsed);this.fpsElapsed=0;this.fpsSamples=0;}
     const {camera,scene,renderer}=this.arena;
@@ -480,7 +486,7 @@ export class BubbleGame {
     if(stamp-this.lastPublish>95){this.lastPublish=stamp;this.publish();}
   };
   private publish(){if(!this.disposed)this.uiCallback({...this.snapshot});}
-  private resize(){const w=this.container.clientWidth,h=this.container.clientHeight;if(!w||!h)return;this.arena.renderer.setSize(w,h);this.arena.camera.aspect=w/h;this.arena.camera.updateProjectionMatrix();this.toolCamera.aspect=w/h;this.toolCamera.updateProjectionMatrix();}
+  private resize(){this.needsFrame=true;const w=this.container.clientWidth,h=this.container.clientHeight;if(!w||!h)return;this.arena.renderer.setSize(w,h);this.arena.camera.aspect=w/h;this.arena.camera.updateProjectionMatrix();this.toolCamera.aspect=w/h;this.toolCamera.updateProjectionMatrix();}
   dispose() {
     this.disposed=true;this.abort.abort();this.resizeObserver.disconnect();this.arena.renderer.setAnimationLoop(null);
     if(document.pointerLockElement===this.arena.renderer.domElement)document.exitPointerLock();

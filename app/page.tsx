@@ -42,10 +42,27 @@ export default function Home() {
       if(disposed||!mount.current)return;
       setTouch(deviceTouch);setSettings(prefs);
       const game=new BubbleGame(mount.current,setState,deviceTouch);engine.current=game;game.setSettings(prefs);await game.init();
-      if(!disposed)setToolIcons(game.toolIcons);
     }).catch(error=>{console.error('Arena initialization failed',error);if(!disposed)setLoadError('The arena could not start. Try reloading in a browser with WebGL enabled.');});
     return()=>{disposed=true;coarse.removeEventListener('change',updateTouch);engine.current?.dispose();engine.current=null;};
   },[]);
+  useEffect(()=>{
+    if(!inventoryOpen||!state.ready)return;
+    const game=engine.current;
+    if(!game)return;
+    let frame=0;
+    const indices=Array.from(TOOLS.keys());
+    const renderNext=()=>{
+      const index=indices.shift();
+      if(index===undefined)return;
+      try{
+        const icon=game.toolIcon(index);
+        if(icon)setToolIcons(icons=>{if(icons[index]===icon)return icons;const updated=[...icons];updated[index]=icon;return updated;});
+      }catch(error){console.warn('Tool portrait could not be rendered',error);}
+      if(indices.length)frame=requestAnimationFrame(renderNext);
+    };
+    frame=requestAnimationFrame(renderNext);
+    return()=>cancelAnimationFrame(frame);
+  },[inventoryOpen,state.ready]);
   const changeSettings=(partial:Partial<GameSettings>)=>{
     const updated=normalizeSettings({...settings,...partial});setSettings(updated);engine.current?.setSettings(updated);
     try{localStorage.setItem('bubble-wrap-settings',JSON.stringify(updated));}catch{}

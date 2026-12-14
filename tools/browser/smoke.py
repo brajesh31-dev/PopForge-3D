@@ -28,7 +28,10 @@ with sync_playwright() as pw:
         page = context.new_page()
         errors = []
         failed_assets = []
+        console_errors = []
         page.on("pageerror", lambda error: errors.append(str(error)))
+        page.on("console", lambda message: console_errors.append(message.text)
+                if message.type == "error" else None)
         page.on("response", lambda response: failed_assets.append(response.url)
                 if response.status >= 400 and response.url.startswith(URL) else None)
         try:
@@ -40,15 +43,18 @@ with sync_playwright() as pw:
             expect(page.get_by_role("dialog")).to_be_visible()
             expect(page.get_by_text("1.0×", exact=True)).to_be_visible()
             page.get_by_role("button", name="All good").click()
+            expect(page.get_by_role("dialog")).to_be_hidden()
+            expect(page.locator('[data-slot="dialog-overlay"]')).to_be_hidden()
             enter.click()
             expect(page.get_by_role("button", name="Pause game")).to_be_visible(timeout=30000)
-            page.screenshot(path=str(OUT / f"{name}.png"))
             page.get_by_role("button", name="Pause game").click()
             expect(page.get_by_role("button", name="Back to popping")).to_be_visible()
+            page.screenshot(path=str(OUT / f"{name}.png"), timeout=60000)
             assert not errors, errors
             assert not failed_assets, failed_assets
+        except Exception:
+            print(f"{name} smoke failed; page errors={errors}; console errors={console_errors}; failed assets={failed_assets}", flush=True)
+            raise
         finally:
-            if errors or failed_assets:
-                print(name, errors, failed_assets)
             context.close()
     browser.close()
