@@ -1,4 +1,5 @@
 """Exercise the real standalone build beneath a project-site subpath."""
+import json
 import pathlib
 import time
 import urllib.request
@@ -49,9 +50,14 @@ with sync_playwright() as pw:
             expect(page.get_by_role("button", name="Pause game")).to_be_visible(timeout=30000)
             page.get_by_role("button", name="Pause game").click()
             expect(page.get_by_role("button", name="Back to popping")).to_be_visible()
-            page.screenshot(path=str(OUT / f"{name}.png"), timeout=60000)
             assert not errors, errors
             assert not failed_assets, failed_assets
+            (OUT / f"{name}.json").write_text(json.dumps({
+                "url": URL, "viewport": options["viewport"], "touch": options.get("has_touch", False),
+                "checks": ["page-loaded", "arena-ready", "settings-normalized", "game-started", "game-paused"],
+                "page_errors": errors, "failed_assets": failed_assets,
+            }, indent=2) + "\n", encoding="utf-8")
+            print(f"{name} smoke passed", flush=True)
         except Exception:
             print(f"{name} smoke failed; page errors={errors}; console errors={console_errors}; failed assets={failed_assets}", flush=True)
             raise
