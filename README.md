@@ -1,5 +1,11 @@
 <div align="center">
 
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/assets/popforge-dark.svg" />
+  <source media="(prefers-color-scheme: light)" srcset="docs/assets/popforge-light.svg" />
+  <img src="docs/assets/popforge-light.svg" alt="PopForge 3D, a first-person browser playground by Brajesh Kumar" width="100%" />
+</picture>
+
 # PopForge 3D
 
 **A tactile first-person playground for a wonderfully unnecessary amount of popping.**
@@ -9,9 +15,11 @@
 [![CodeQL](https://github.com/brajesh31-dev/PopForge-3D/actions/workflows/codeql.yml/badge.svg)](https://github.com/brajesh31-dev/PopForge-3D/actions/workflows/codeql.yml)
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
 
-[**Enter the arena**](https://brajesh31-dev.github.io/PopForge-3D/) · [Gameplay recording](docs/GAMEPLAY.md) · [Documentation](docs/README.md)
+[**Enter the arena**](https://brajesh31-dev.github.io/PopForge-3D/) · [Gameplay recording](docs/GAMEPLAY.md) · [Documentation](docs/README.md) · [Download v1.0.0](https://github.com/brajesh31-dev/PopForge-3D/releases/tag/v1.0.0)
 
 </div>
+
+[Play](#the-playground) · [Download](#play-or-download) · [Local setup](#run-locally) · [Engineering](#engineering) · [Support](SUPPORT.md)
 
 ## The playground
 
@@ -31,6 +39,12 @@ Pop individual bubbles, swing a mallet, send a bowling ball across the room, or 
 ![Nine-tool model library](docs/meshy-toolkit.png)
 
 The image is a Blender asset contact sheet, not a browser screenshot. See the [actual gameplay recording](docs/GAMEPLAY.md) and [asset workflow](art/README.md).
+
+## Play or download
+
+Use the [live arena](https://brajesh31-dev.github.io/PopForge-3D/) for a quick start. The [v1.0.0 release](https://github.com/brajesh31-dev/PopForge-3D/releases/tag/v1.0.0) includes a ready-to-host web ZIP, a source ZIP, and `SHA256SUMS`. Compare the download against that manifest, extract the web ZIP, and serve it over HTTP. The live Pages build can change; the tagged bundles are the reproducible choice.
+
+PopForge is a standalone browser game, not an npm library. See [deployment](docs/DEPLOYMENT.md) for hosting and [support](SUPPORT.md) if the arena does not load.
 
 ## Run locally
 

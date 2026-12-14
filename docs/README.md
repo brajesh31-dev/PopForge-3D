@@ -12,3 +12,8 @@
 | [Design](../DESIGN.md) | Product design rationale |
 | [Security](../SECURITY.md) | Reporting and dependency policy |
 | [Contribution guide](../CONTRIBUTING.md) | Development workflow |
+
+## Get help
+
+- [Support and bug reports](../SUPPORT.md)
+- [Verified v1.0.0 downloads](https://github.com/brajesh31-dev/PopForge-3D/releases/tag/v1.0.0)
