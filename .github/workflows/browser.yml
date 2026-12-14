@@ -34,7 +34,7 @@ jobs:
           python -m http.server 4173 --bind 127.0.0.1 --directory outputs/pages > /tmp/popforge-http.log 2>&1 &
           trap 'kill $!' EXIT
           python tools/browser/smoke.py
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v7
         if: always()
         with:
           name: browser-evidence
