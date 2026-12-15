@@ -25,6 +25,7 @@
 
 - [The playground](#the-playground)
 - [Play or download](#play-or-download)
+- [Your first minute](#your-first-minute)
 - [Run locally](#run-locally)
 - [Engineering](#engineering)
 - [License and credits](#license-and-credits)
@@ -54,6 +55,12 @@ Use the [live arena](https://brajesh31-dev.github.io/PopForge-3D/) for a quick s
 
 Start with [a first-session walkthrough](docs/FIRST-SESSION.md) if you want to verify the original controls, or [record a repeatable performance case](docs/PERFORMANCE.md). PopForge is a standalone browser game, not an npm library. See [deployment](docs/DEPLOYMENT.md) for hosting and [support](SUPPORT.md) if the arena does not load.
 
+## Your first minute
+
+Pick **Fingertip**, approach the wrap, and use one tap or press **F** once. Look for the struck bubble changing and the session counter updating. Start with one action before trying a sweep; that makes it easier to separate delayed input from rendering or audio problems. On touch, use the left stick for movement and drag separately to look. On desktop, right-drag works without capturing the pointer; **L** toggles optional mouse look.
+
+Pause to adjust **Pop volume**, **Look sensitivity**, **Camera shake**, or **Extra detail**. Turn Extra detail off for a simpler comparison on a slower device. Choose **Fresh wrap** in the pause menu to repeat the same setup. The [first-session guide](docs/FIRST-SESSION.md) covers what to check if something feels wrong.
+
 ## Run locally
 
 Use Node.js 22.13 or newer, npm and a WebGL 2-capable browser.
@@ -71,11 +78,11 @@ Open the local URL printed by Vite, then select **Enter the arena**. The optiona
 | --- | --- | --- |
 | Move / look | WASD / right-drag | Left stick / drag |
 | Use tool | Left click or F | Tap or action button |
-| Switch tools | T, 1–9 or scroll | Equipped tool |
+| Switch tools | T, 1–9 or scroll | Tap equipped tool |
 | Grab / drop | E | Grab |
 | Jump | Space | Jump |
 | Pause | Esc | Pause |
-| Reinflate | R | Fresh wrap |
+| Reinflate | R | Fresh wrap in pause menu |
 
 ## Engineering
 
