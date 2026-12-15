@@ -27,6 +27,21 @@ Asset production lives outside the runtime: Blender and Meshy/Tripo workflows, a
 
 The `bubble-wrap-settings` storage key carries older preferences forward. An explicit saved shake preference takes precedence over the reduced-motion default; see the [accessibility guide](ACCESSIBILITY.md) for supported inputs and limitations.
 
+## Feedback loop
+
+```mermaid
+flowchart LR
+    X["Browser input"] --> B["Input adapter and game state"]
+    B --> F["Bounded, fixed-step physics"]
+    F --> R["World and camera rendering"]
+    F --> S["Copied engine snapshot"]
+    S --> H["React HUD and settings"]
+    F --> A["Optional bounded audio and effects"]
+    H --> B
+```
+
+Keep durable option changes in the validated settings flow and temporary visual feedback in the runtime. Don't derive a player option from a single rendered frame. Record the exact build and mode when testing the [performance cases](PERFORMANCE.md).
+
 ## Asset ownership and cleanup
 
 The game owns one `ToolLibrary` for all loaded models. A held model or portrait can share materials and geometry with other instances, so removing a single instance must not dispose the shared data. The library disposes those resources when its owning game is torn down. If initialization fails after some models have loaded, the partial library is cleaned up; if loading finishes after unmount, it is not attached to the scene.
