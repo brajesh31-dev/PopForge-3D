@@ -21,6 +21,14 @@
 
 [Play](#the-playground) · [Download](#play-or-download) · [Local setup](#run-locally) · [Engineering](#engineering) · [Support](SUPPORT.md)
 
+## Contents
+
+- [The playground](#the-playground)
+- [Play or download](#play-or-download)
+- [Run locally](#run-locally)
+- [Engineering](#engineering)
+- [License and credits](#license-and-credits)
+
 ## The playground
 
 Pop individual bubbles, swing a mallet, send a bowling ball across the room, or chase three moving targets. All nine tools are available from the start. There is no account, score upload, payment, or backend required by the standalone game.
@@ -44,7 +52,7 @@ The image is a Blender asset contact sheet, not a browser screenshot. See the [a
 
 Use the [live arena](https://brajesh31-dev.github.io/PopForge-3D/) for a quick start. The [v1.0.0 release](https://github.com/brajesh31-dev/PopForge-3D/releases/tag/v1.0.0) includes a ready-to-host web ZIP, a source ZIP, and `SHA256SUMS`. Compare the download against that manifest, extract the web ZIP, and serve it over HTTP. The live Pages build can change; the tagged bundles are the reproducible choice.
 
-PopForge is a standalone browser game, not an npm library. See [deployment](docs/DEPLOYMENT.md) for hosting and [support](SUPPORT.md) if the arena does not load.
+Start with [a first-session walkthrough](docs/FIRST-SESSION.md) if you want to verify the original controls, or [record a repeatable performance case](docs/PERFORMANCE.md). PopForge is a standalone browser game, not an npm library. See [deployment](docs/DEPLOYMENT.md) for hosting and [support](SUPPORT.md) if the arena does not load.
 
 ## Run locally
 
@@ -71,6 +79,8 @@ Open the local URL printed by Vite, then select **Enter the arena**. The optiona
 
 ## Engineering
 
+![PopForge feedback study: input, simulation and feedback](docs/assets/arena-flow.svg)
+
 React and TypeScript drive the interface; Three.js renders the world and Rapier handles physics. The standalone Vite build shares the same game engine as the optional Vinext entry. Audio atlases have synthesized fallbacks. Embedded GLB textures and locally served fonts reduce runtime external dependencies.
 
 ```bash
@@ -81,7 +91,7 @@ npm run build:pages
 npm run preview:pages
 ```
 
-See [architecture](docs/ARCHITECTURE.md), [testing](docs/TESTING.md), [deployment](docs/DEPLOYMENT.md), [accessibility](docs/ACCESSIBILITY.md), [security](SECURITY.md), and [release process](docs/RELEASE-PROCESS.md). Workflow badges report live status; they do not establish a released version by themselves.
+See [architecture](docs/ARCHITECTURE.md), [testing](docs/TESTING.md), [deployment](docs/DEPLOYMENT.md), [accessibility](docs/ACCESSIBILITY.md), [privacy](docs/PRIVACY.md), [security](SECURITY.md), [release process](docs/RELEASE-PROCESS.md), and [checklist coverage](docs/PROJECT-CHECKLIST.md). Workflow badges report live status; they do not establish a released version by themselves.
 
 ## License and credits
 
