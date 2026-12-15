@@ -1,0 +1,17 @@
+name: PopForge gameplay or loading issue
+description: Report a reproducible browser, accessibility, physics, or deployment problem
+title: "Bug: "
+body:
+  - type: input
+    id: version
+    attributes:
+      label: Game URL, version or commit
+    validations:
+      required: true
+  - type: textarea
+    id: behavior
+    attributes:
+      label: Steps, expected behavior, and actual result
+      description: Include browser, device and graphics/settings if relevant. Do not attach private browser profiles.
+    validations:
+      required: true
