@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 226" role="img" aria-labelledby="title desc">
+<title id="title">PopForge 3D input-to-feedback study</title><desc id="desc">Three tactile bubble states represent input, simulation and feedback in the browser.</desc>
+<rect width="1000" height="226" rx="15" fill="#201a35"/><rect x="12" y="12" width="976" height="202" rx="10" fill="none" stroke="#a995c8"/>
+<text x="37" y="49" font-size="16" font-family="monospace" letter-spacing="3" fill="#ecd6ef">POPFORGE 3D / FEEDBACK STUDY</text>
+<path d="M175 111H825" stroke="#cbb6e3" stroke-width="2" stroke-dasharray="8 8"/>
+<circle cx="175" cy="111" r="34" fill="#a5e8df" stroke="#e2fff9" stroke-width="3"/><ellipse cx="500" cy="111" rx="40" ry="24" fill="#f5b6d9" stroke="#fff0fa" stroke-width="3"/><circle cx="825" cy="111" r="32" fill="none" stroke="#f8e8a6" stroke-width="3" stroke-dasharray="4 8"/>
+<g fill="#f2e4f2" font-family="monospace" text-anchor="middle" font-size="17"><text x="175" y="176">INPUT</text><text x="500" y="176">SIMULATION</text><text x="825" y="176">FEEDBACK</text></g>
+</svg>
