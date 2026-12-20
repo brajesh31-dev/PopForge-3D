@@ -57,7 +57,7 @@
     "tsx": "^4.23.13",
     "typescript": "5.9.3",
     "vite": "8.4.2",
-    "wrangler": "4.173.1"
+    "wrangler": "4.175.0"
   },
   "type": "module",
   "description": "PopForge 3D is a first-person bubble wrap sandbox with nine tools, moving targets and physics-driven props.",
